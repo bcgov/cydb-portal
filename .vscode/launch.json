@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Chrome (Debug)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/cydb-portal",
+      "preLaunchTask": "npm: dev"
+    },
+    {
+      "name": "Edge (Debug)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/cydb-portal",
+      "preLaunchTask": "npm: dev"
+    },
+    {
+      "name": "Firefox (Debug)",
+      "type": "firefox",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/cydb-portal",
+      "preLaunchTask": "npm: dev",
+      "reAttach": true
+    }
+  ]
+}
