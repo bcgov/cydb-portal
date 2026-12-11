@@ -9,3 +9,4 @@
 - You must not use nested ternary statements
 - Don't get cute, don't be a "code ninja". Write simple, easy to understand code.
 - Any static text written into a page must be placed via an i18n system
+- Build UI with responsive design in mind
