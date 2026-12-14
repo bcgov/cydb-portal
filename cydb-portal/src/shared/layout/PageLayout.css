@@ -1,0 +1,18 @@
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.page-layout__main {
+  flex-grow: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--layout-padding-medium);
+}
+
+.page-layout__main:focus {
+  outline: none;
+}

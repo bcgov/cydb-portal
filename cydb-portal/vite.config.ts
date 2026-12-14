@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
@@ -9,8 +10,15 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
   },
+  // Exposes SOCIAL_MIDDLEWARE_URL (see .env.example) to the client bundle.
+  // VITE_ is kept so Vite's default prefix still works.
+  envPrefix: ['VITE_', 'SOCIAL_MIDDLEWARE_URL'],
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+  },
 })
