@@ -1,7 +1,7 @@
 - Follow React coding conventions and best practices
 - Follow TypeScript coding conventions and best practices
 - Follow Web Content Accessibility Guidelines (WCAG) 2.1 (or better)
-- Do not install external libraries
+- Do not install external libraries unless explicitly instructed
 - Use vertical slice architecture for features
 - Focus only on the current task, do not refactor unrelated code
 - Keep implementations private unless they need to be public or protected
