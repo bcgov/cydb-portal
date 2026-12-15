@@ -14,7 +14,9 @@ import {
 
 function LocationProbe() {
   const location = useLocation()
-  return <output data-testid="location">{`${location.pathname}${location.search}`}</output>
+  return (
+    <output data-testid="location">{`${location.pathname}${location.search}`}</output>
+  )
 }
 
 function renderApp(initialPath: string) {
@@ -28,7 +30,9 @@ function renderApp(initialPath: string) {
   )
 }
 
-const loginHeading = { name: 'Support for children and youth with support needs' }
+const loginHeading = {
+  name: 'Support for children and youth with support needs',
+}
 const exploreHeading = { name: 'Explore services' }
 
 describe('App routing', () => {
@@ -62,7 +66,10 @@ describe('App routing', () => {
 
     it('refreshes an expired session on load instead of redirecting to login', async () => {
       const fetchMock = mockMiddleware({
-        '/cydb/auth/status': [statusResponse(401), sessionResponse(inOneHour())],
+        '/cydb/auth/status': [
+          statusResponse(401),
+          sessionResponse(inOneHour()),
+        ],
         '/cydb/auth/refresh': [statusResponse(204)],
       })
 
@@ -74,14 +81,19 @@ describe('App routing', () => {
 
     it('refreshes a session that expired while the user was away, keeping the page', async () => {
       const fetchMock = mockMiddleware({
-        '/cydb/auth/status': [sessionResponse(oneMinuteAgo()), sessionResponse(inOneHour())],
+        '/cydb/auth/status': [
+          sessionResponse(oneMinuteAgo()),
+          sessionResponse(inOneHour()),
+        ],
         '/cydb/auth/refresh': [statusResponse(204)],
       })
 
       renderApp('/explore-services')
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
-      await vi.waitFor(() => expect(countCalls(fetchMock, '/cydb/auth/refresh')).toBe(1))
+      await vi.waitFor(() =>
+        expect(countCalls(fetchMock, '/cydb/auth/refresh')).toBe(1),
+      )
       expect(screen.getByRole('heading', exploreHeading)).toBeTruthy()
     })
 
@@ -130,19 +142,27 @@ describe('App routing', () => {
     it('forwards to the originally requested page after login', async () => {
       mockMiddleware({ '/cydb/auth/status': [sessionResponse(inOneHour())] })
 
-      renderApp(`/auth/callback?returnTo=${encodeURIComponent('/explore-services?tab=2')}`)
+      renderApp(
+        `/auth/callback?returnTo=${encodeURIComponent('/explore-services?tab=2')}`,
+      )
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
-      expect(screen.getByTestId('location').textContent).toBe('/explore-services?tab=2')
+      expect(screen.getByTestId('location').textContent).toBe(
+        '/explore-services?tab=2',
+      )
     })
 
     it('forwards to explore services when the requested page is not allowed', async () => {
       mockMiddleware({ '/cydb/auth/status': [sessionResponse(inOneHour())] })
 
-      renderApp(`/auth/callback?returnTo=${encodeURIComponent('https://evil.example/')}`)
+      renderApp(
+        `/auth/callback?returnTo=${encodeURIComponent('https://evil.example/')}`,
+      )
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
-      expect(screen.getByTestId('location').textContent).toBe('/explore-services')
+      expect(screen.getByTestId('location').textContent).toBe(
+        '/explore-services',
+      )
     })
 
     it('returns to the login page with an error when no session was created', async () => {

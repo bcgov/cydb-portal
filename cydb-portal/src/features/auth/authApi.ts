@@ -15,7 +15,10 @@ export interface Session {
 }
 
 /** Calls the Social Middleware, sending the HttpOnly session cookie along. */
-export function middlewareFetch(path: string, init: RequestInit = {}): Promise<Response> {
+export function middlewareFetch(
+  path: string,
+  init: RequestInit = {},
+): Promise<Response> {
   return fetch(`${getSocialMiddlewareUrl()}${path}`, {
     ...init,
     credentials: 'include',
@@ -38,7 +41,9 @@ export async function fetchSessionStatus(): Promise<Session | null> {
 /** Asks the middleware to renew the session cookie. Returns true on success. */
 export async function refreshSession(): Promise<boolean> {
   try {
-    const response = await middlewareFetch('/cydb/auth/refresh', { method: 'POST' })
+    const response = await middlewareFetch('/cydb/auth/refresh', {
+      method: 'POST',
+    })
     return response.ok
   } catch {
     return false
@@ -73,11 +78,19 @@ export function startLogin(returnTo: string): void {
 }
 
 function toSession(body: unknown): Session | null {
-  if (!isRecord(body) || !isRecord(body.user) || typeof body.expiresAt !== 'number') {
+  if (
+    !isRecord(body) ||
+    !isRecord(body.user) ||
+    typeof body.expiresAt !== 'number'
+  ) {
     return null
   }
   const { id, email, name } = body.user
-  if (typeof id !== 'string' || typeof email !== 'string' || typeof name !== 'string') {
+  if (
+    typeof id !== 'string' ||
+    typeof email !== 'string' ||
+    typeof name !== 'string'
+  ) {
     return null
   }
   return {

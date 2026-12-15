@@ -22,10 +22,16 @@ export function AppRoutes() {
 
         {/* Authenticated pages: require a valid session */}
         <Route element={<RequireAuth />}>
-          <Route path={EXPLORE_SERVICES_PATH} element={<ExploreServicesPage />} />
+          <Route
+            path={EXPLORE_SERVICES_PATH}
+            element={<ExploreServicesPage />}
+          />
         </Route>
 
-        <Route path="*" element={<Navigate to={EXPLORE_SERVICES_PATH} replace />} />
+        <Route
+          path="*"
+          element={<Navigate to={EXPLORE_SERVICES_PATH} replace />}
+        />
       </Route>
     </Routes>
   )

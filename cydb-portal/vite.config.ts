@@ -13,10 +13,7 @@ export default defineConfig({
   // Exposes SOCIAL_MIDDLEWARE_URL (see .env.example) to the client bundle.
   // VITE_ is kept so Vite's default prefix still works.
   envPrefix: ['VITE_', 'SOCIAL_MIDDLEWARE_URL'],
-  plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

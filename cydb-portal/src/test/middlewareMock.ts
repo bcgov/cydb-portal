@@ -28,8 +28,13 @@ export function mockMiddleware(routes: Record<string, ResponseFactory[]>) {
   return fetchMock
 }
 
-export function countCalls(fetchMock: ReturnType<typeof mockMiddleware>, path: string): number {
-  return fetchMock.mock.calls.filter(([input]) => String(input) === `${MIDDLEWARE_URL}${path}`).length
+export function countCalls(
+  fetchMock: ReturnType<typeof mockMiddleware>,
+  path: string,
+): number {
+  return fetchMock.mock.calls.filter(
+    ([input]) => String(input) === `${MIDDLEWARE_URL}${path}`,
+  ).length
 }
 
 export function sessionResponse(expiresAt: number): ResponseFactory {

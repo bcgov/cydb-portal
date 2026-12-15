@@ -29,7 +29,9 @@ async function renderWithProvider() {
       <AuthProbe />
     </AuthProvider>,
   )
-  await vi.waitFor(() => expect(screen.getByTestId('status').textContent).not.toBe('loading'))
+  await vi.waitFor(() =>
+    expect(screen.getByTestId('status').textContent).not.toBe('loading'),
+  )
 }
 
 describe('AuthProvider authFetch', () => {
@@ -57,7 +59,10 @@ describe('AuthProvider authFetch', () => {
 
   it('refreshes an expired session before calling the middleware', async () => {
     const fetchMock = mockMiddleware({
-      '/cydb/auth/status': [sessionResponse(oneMinuteAgo()), sessionResponse(inOneHour())],
+      '/cydb/auth/status': [
+        sessionResponse(oneMinuteAgo()),
+        sessionResponse(inOneHour()),
+      ],
       '/cydb/auth/refresh': [statusResponse(204)],
       '/cydb/services': [() => Response.json({ ok: true })],
     })
@@ -66,15 +71,22 @@ describe('AuthProvider authFetch', () => {
     const response = await authFetch('/cydb/services')
 
     expect(response.status).toBe(200)
-    const paths = fetchMock.mock.calls.map(([input]) => String(input).replace(MIDDLEWARE_URL, ''))
-    expect(paths.indexOf('/cydb/auth/refresh')).toBeLessThan(paths.indexOf('/cydb/services'))
+    const paths = fetchMock.mock.calls.map(([input]) =>
+      String(input).replace(MIDDLEWARE_URL, ''),
+    )
+    expect(paths.indexOf('/cydb/auth/refresh')).toBeLessThan(
+      paths.indexOf('/cydb/services'),
+    )
   })
 
   it('refreshes and retries once when the middleware rejects the session', async () => {
     const fetchMock = mockMiddleware({
       '/cydb/auth/status': [sessionResponse(inOneHour())],
       '/cydb/auth/refresh': [statusResponse(204)],
-      '/cydb/services': [statusResponse(401), () => Response.json({ ok: true })],
+      '/cydb/services': [
+        statusResponse(401),
+        () => Response.json({ ok: true }),
+      ],
     })
     await renderWithProvider()
 
@@ -87,13 +99,19 @@ describe('AuthProvider authFetch', () => {
 
   it('shares one refresh between concurrent requests', async () => {
     const fetchMock = mockMiddleware({
-      '/cydb/auth/status': [sessionResponse(oneMinuteAgo()), sessionResponse(inOneHour())],
+      '/cydb/auth/status': [
+        sessionResponse(oneMinuteAgo()),
+        sessionResponse(inOneHour()),
+      ],
       '/cydb/auth/refresh': [statusResponse(204)],
       '/cydb/services': [() => Response.json({ ok: true })],
     })
     await renderWithProvider()
 
-    await Promise.all([authFetch('/cydb/services'), authFetch('/cydb/services')])
+    await Promise.all([
+      authFetch('/cydb/services'),
+      authFetch('/cydb/services'),
+    ])
 
     expect(countCalls(fetchMock, '/cydb/auth/refresh')).toBe(1)
   })
@@ -119,7 +137,9 @@ describe('useAuth', () => {
   it('throws when used outside an AuthProvider', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    expect(() => render(<AuthProbe />)).toThrow('useAuth must be used inside an AuthProvider')
+    expect(() => render(<AuthProbe />)).toThrow(
+      'useAuth must be used inside an AuthProvider',
+    )
 
     vi.restoreAllMocks()
   })

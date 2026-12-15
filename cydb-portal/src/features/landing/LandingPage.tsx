@@ -1,4 +1,8 @@
-import { Button, InlineAlert, Link } from '@bcgov/design-system-react-components'
+import {
+  Button,
+  InlineAlert,
+  Link,
+} from '@bcgov/design-system-react-components'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { EXPLORE_SERVICES_PATH } from '../../routePaths'

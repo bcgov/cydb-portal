@@ -23,7 +23,10 @@ function renderLandingPage(initialPath = '/login') {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LandingPage />} />
-          <Route path="/explore-services" element={<h1>Explore services stub</h1>} />
+          <Route
+            path="/explore-services"
+            element={<h1>Explore services stub</h1>}
+          />
         </Routes>
       </AuthProvider>
     </MemoryRouter>,
@@ -38,8 +41,12 @@ function mockNoSession() {
 }
 
 async function findEnabledLoginButton() {
-  const button = await screen.findByRole('button', { name: 'Log in with BC Services Card' })
-  await vi.waitFor(() => expect(button.getAttribute('aria-disabled')).toBeNull())
+  const button = await screen.findByRole('button', {
+    name: 'Log in with BC Services Card',
+  })
+  await vi.waitFor(() =>
+    expect(button.getAttribute('aria-disabled')).toBeNull(),
+  )
   return button
 }
 
@@ -61,7 +68,9 @@ describe('LandingPage', () => {
         name: 'Support for children and youth with support needs',
       }),
     ).toBeTruthy()
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    expect(
+      screen.getAllByRole('listitem').map((item) => item.textContent),
+    ).toEqual([
       'Children and Youth Disability Benefit',
       'Autism Funding',
       'At Home Program Medical Benefits',
@@ -82,7 +91,9 @@ describe('LandingPage', () => {
 
   it('passes the requested destination to the login flow', async () => {
     mockNoSession()
-    renderLandingPage(`/login?returnTo=${encodeURIComponent('/explore-services?tab=2')}`)
+    renderLandingPage(
+      `/login?returnTo=${encodeURIComponent('/explore-services?tab=2')}`,
+    )
 
     await userEvent.click(await findEnabledLoginButton())
 
@@ -91,7 +102,9 @@ describe('LandingPage', () => {
 
   it('does not pass a disallowed destination to the login flow', async () => {
     mockNoSession()
-    renderLandingPage(`/login?returnTo=${encodeURIComponent('https://evil.example/')}`)
+    renderLandingPage(
+      `/login?returnTo=${encodeURIComponent('https://evil.example/')}`,
+    )
 
     await userEvent.click(await findEnabledLoginButton())
 
@@ -104,7 +117,9 @@ describe('LandingPage', () => {
 
     await userEvent.click(await findEnabledLoginButton())
 
-    expect(await screen.findByRole('heading', { name: 'Explore services stub' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'Explore services stub' }),
+    ).toBeTruthy()
     expect(startLogin).not.toHaveBeenCalled()
   })
 

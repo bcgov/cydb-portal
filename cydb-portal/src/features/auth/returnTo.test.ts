@@ -3,11 +3,15 @@ import { getSafeReturnTo } from './returnTo'
 
 describe('getSafeReturnTo', () => {
   it('keeps an authenticated page on this origin, including query and hash', () => {
-    expect(getSafeReturnTo('/explore-services?tab=2#top')).toBe('/explore-services?tab=2#top')
+    expect(getSafeReturnTo('/explore-services?tab=2#top')).toBe(
+      '/explore-services?tab=2#top',
+    )
   })
 
   it('accepts an absolute URL on this origin', () => {
-    expect(getSafeReturnTo(`${window.location.origin}/explore-services`)).toBe('/explore-services')
+    expect(getSafeReturnTo(`${window.location.origin}/explore-services`)).toBe(
+      '/explore-services',
+    )
   })
 
   it.each([
