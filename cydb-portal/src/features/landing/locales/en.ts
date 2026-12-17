@@ -10,7 +10,7 @@ export const landing = {
   oneAccount: 'One account, multiple services.',
   loginButton: 'Log in with BC Services Card',
   needAccount: 'Need an account?',
-  registerNow: 'Register now',
+  registerNow: 'Set up your BC Services Card account',
   needHelp: 'Need help?',
   contactSupport: 'Contact support',
   loginError: {

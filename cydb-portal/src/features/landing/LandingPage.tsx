@@ -57,7 +57,7 @@ export function LandingPage() {
           {t('loginButton')}
         </Button>
         <p className="landing__text">
-          {t('needAccount')} <Link href={REGISTER_URL}>{t('registerNow')}</Link>
+          <Link href={REGISTER_URL}>{t('registerNow')}</Link>
         </p>
       </section>
       <p className="landing__help">

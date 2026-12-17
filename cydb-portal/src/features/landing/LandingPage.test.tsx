@@ -75,7 +75,11 @@ describe('LandingPage', () => {
       'Autism Funding',
       'At Home Program Medical Benefits',
     ])
-    expect(screen.getByRole('link', { name: 'Register now' })).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: 'Set up your BC Services Card account',
+      }),
+    ).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Contact support' })).toBeTruthy()
     expect(screen.queryByText('We couldn’t log you in')).toBeNull()
   })
