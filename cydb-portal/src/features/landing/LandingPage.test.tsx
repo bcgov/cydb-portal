@@ -24,7 +24,7 @@ function renderLandingPage(initialPath = '/login') {
         <Routes>
           <Route path="/login" element={<LandingPage />} />
           <Route
-            path="/explore-services"
+            path="/services"
             element={<h1>Explore services stub</h1>}
           />
         </Routes>
@@ -90,18 +90,18 @@ describe('LandingPage', () => {
 
     await userEvent.click(await findEnabledLoginButton())
 
-    expect(startLogin).toHaveBeenCalledWith('/explore-services')
+    expect(startLogin).toHaveBeenCalledWith('/services')
   })
 
   it('passes the requested destination to the login flow', async () => {
     mockNoSession()
     renderLandingPage(
-      `/login?returnTo=${encodeURIComponent('/explore-services?tab=2')}`,
+      `/login?returnTo=${encodeURIComponent('/services?tab=2')}`,
     )
 
     await userEvent.click(await findEnabledLoginButton())
 
-    expect(startLogin).toHaveBeenCalledWith('/explore-services?tab=2')
+    expect(startLogin).toHaveBeenCalledWith('/services?tab=2')
   })
 
   it('does not pass a disallowed destination to the login flow', async () => {
@@ -112,7 +112,7 @@ describe('LandingPage', () => {
 
     await userEvent.click(await findEnabledLoginButton())
 
-    expect(startLogin).toHaveBeenCalledWith('/explore-services')
+    expect(startLogin).toHaveBeenCalledWith('/services')
   })
 
   it('forwards an already logged in user to explore services without logging in again', async () => {

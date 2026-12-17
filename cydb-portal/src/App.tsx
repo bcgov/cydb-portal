@@ -2,11 +2,11 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthCallbackPage } from './features/auth/AuthCallbackPage'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { RequireAuth } from './features/auth/RequireAuth'
-import { ExploreServicesPage } from './features/explore-services/ExploreServicesPage'
+import { ExploreServicesPage } from './features/services/ServicesPage'
 import { LandingPage } from './features/landing/LandingPage'
 import {
   AUTH_CALLBACK_PATH,
-  EXPLORE_SERVICES_PATH,
+  SERVICES_PATH,
   LOGIN_PATH,
 } from './routePaths'
 import { PageLayout } from './shared/layout/PageLayout'
@@ -23,14 +23,14 @@ export function AppRoutes() {
         {/* Authenticated pages: require a valid session */}
         <Route element={<RequireAuth />}>
           <Route
-            path={EXPLORE_SERVICES_PATH}
+            path={SERVICES_PATH}
             element={<ExploreServicesPage />}
           />
         </Route>
 
         <Route
           path="*"
-          element={<Navigate to={EXPLORE_SERVICES_PATH} replace />}
+          element={<Navigate to={SERVICES_PATH} replace />}
         />
       </Route>
     </Routes>

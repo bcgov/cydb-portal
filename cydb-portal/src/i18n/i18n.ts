@@ -1,7 +1,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { auth } from '../features/auth/locales/en'
-import { exploreServices } from '../features/explore-services/locales/en'
+import { exploreServices } from '../features/services/locales/en'
 import { landing } from '../features/landing/locales/en'
 import { common } from '../shared/locales/en'
 

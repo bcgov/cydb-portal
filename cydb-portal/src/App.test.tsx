@@ -45,7 +45,7 @@ describe('App routing', () => {
     it('shows the page when the session is valid', async () => {
       mockMiddleware({ '/cydb/auth/status': [sessionResponse(inOneHour())] })
 
-      renderApp('/explore-services')
+      renderApp('/services')
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
     })
@@ -56,11 +56,11 @@ describe('App routing', () => {
         '/cydb/auth/refresh': [statusResponse(401)],
       })
 
-      renderApp('/explore-services?tab=2')
+      renderApp('/services?tab=2')
 
       expect(await screen.findByRole('heading', loginHeading)).toBeTruthy()
       expect(screen.getByTestId('location').textContent).toBe(
-        `/login?returnTo=${encodeURIComponent('/explore-services?tab=2')}`,
+        `/login?returnTo=${encodeURIComponent('/services?tab=2')}`,
       )
     })
 
@@ -73,7 +73,7 @@ describe('App routing', () => {
         '/cydb/auth/refresh': [statusResponse(204)],
       })
 
-      renderApp('/explore-services')
+      renderApp('/services')
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
       expect(countCalls(fetchMock, '/cydb/auth/refresh')).toBe(1)
@@ -88,7 +88,7 @@ describe('App routing', () => {
         '/cydb/auth/refresh': [statusResponse(204)],
       })
 
-      renderApp('/explore-services')
+      renderApp('/services')
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
       await vi.waitFor(() =>
@@ -103,7 +103,7 @@ describe('App routing', () => {
         '/cydb/auth/refresh': [statusResponse(401)],
       })
 
-      renderApp('/explore-services')
+      renderApp('/services')
 
       expect(await screen.findByRole('heading', loginHeading)).toBeTruthy()
     })
@@ -143,12 +143,12 @@ describe('App routing', () => {
       mockMiddleware({ '/cydb/auth/status': [sessionResponse(inOneHour())] })
 
       renderApp(
-        `/auth/callback?returnTo=${encodeURIComponent('/explore-services?tab=2')}`,
+        `/auth/callback?returnTo=${encodeURIComponent('/services?tab=2')}`,
       )
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
       expect(screen.getByTestId('location').textContent).toBe(
-        '/explore-services?tab=2',
+        '/services?tab=2',
       )
     })
 
@@ -161,7 +161,7 @@ describe('App routing', () => {
 
       expect(await screen.findByRole('heading', exploreHeading)).toBeTruthy()
       expect(screen.getByTestId('location').textContent).toBe(
-        '/explore-services',
+        '/services',
       )
     })
 
@@ -171,7 +171,7 @@ describe('App routing', () => {
         '/cydb/auth/refresh': [statusResponse(401)],
       })
 
-      renderApp('/auth/callback?returnTo=%2Fexplore-services')
+      renderApp('/auth/callback?returnTo=%2Fservices')
 
       expect(await screen.findByText('We couldn’t log you in')).toBeTruthy()
     })

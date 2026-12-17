@@ -5,7 +5,7 @@ import {
 } from '@bcgov/design-system-react-components'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
-import { EXPLORE_SERVICES_PATH } from '../../routePaths'
+import { SERVICES_PATH } from '../../routePaths'
 import { startLogin } from '../auth/authApi'
 import { getSafeReturnTo } from '../auth/returnTo'
 import { useAuth } from '../auth/useAuth'
@@ -21,7 +21,7 @@ export function LandingPage() {
 
   function handleLogin() {
     if (state.status === 'authenticated') {
-      navigate(EXPLORE_SERVICES_PATH)
+      navigate(SERVICES_PATH)
       return
     }
     startLogin(getSafeReturnTo(searchParams.get('returnTo')))

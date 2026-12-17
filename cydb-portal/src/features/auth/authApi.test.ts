@@ -111,7 +111,7 @@ describe('authApi', () => {
     it('points at the middleware login with a callback that carries the destination', () => {
       vi.stubEnv('SOCIAL_MIDDLEWARE_URL', `${MIDDLEWARE_URL}/`)
 
-      const loginUrl = new URL(buildLoginUrl('/explore-services?tab=1'))
+      const loginUrl = new URL(buildLoginUrl('/services?tab=1'))
 
       expect(`${loginUrl.origin}${loginUrl.pathname}`).toBe(
         `${MIDDLEWARE_URL}/cydb/auth/login`,
@@ -122,7 +122,7 @@ describe('authApi', () => {
       expect(callbackUrl.origin).toBe(window.location.origin)
       expect(callbackUrl.pathname).toBe('/auth/callback')
       expect(callbackUrl.searchParams.get('returnTo')).toBe(
-        '/explore-services?tab=1',
+        '/services?tab=1',
       )
     })
   })
