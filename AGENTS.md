@@ -11,3 +11,4 @@
 - Any static text written into a page must be placed via an i18n system
 - Build UI with responsive design in mind
 - All environment variables used should be added into an .env.example file with a description of what it is and what data type and structure it expects.
+- You do not need to manually run prettier, it will automatically run when the project is built.

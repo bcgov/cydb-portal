@@ -23,10 +23,7 @@ function renderLandingPage(initialPath = '/login') {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LandingPage />} />
-          <Route
-            path="/services"
-            element={<h1>Explore services stub</h1>}
-          />
+          <Route path="/services" element={<h1>Explore services stub</h1>} />
         </Routes>
       </AuthProvider>
     </MemoryRouter>,

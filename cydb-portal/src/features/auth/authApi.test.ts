@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   buildLoginUrl,
+  buildLogoutUrl,
   fetchSessionStatus,
   refreshAndFetchSession,
   refreshSession,
@@ -121,9 +122,21 @@ describe('authApi', () => {
       )
       expect(callbackUrl.origin).toBe(window.location.origin)
       expect(callbackUrl.pathname).toBe('/auth/callback')
-      expect(callbackUrl.searchParams.get('returnTo')).toBe(
-        '/services?tab=1',
-      )
+      expect(callbackUrl.searchParams.get('returnTo')).toBe('/services?tab=1')
+    })
+  })
+
+  describe('buildLogoutUrl', () => {
+    it('points at the middleware logout endpoint', () => {
+      vi.stubEnv('SOCIAL_MIDDLEWARE_URL', `${MIDDLEWARE_URL}/`)
+
+      expect(buildLogoutUrl()).toBe(`${MIDDLEWARE_URL}/cydb/auth/logout`)
+    })
+
+    it('requires the middleware URL to be configured', () => {
+      vi.stubEnv('SOCIAL_MIDDLEWARE_URL', '')
+
+      expect(() => buildLogoutUrl()).toThrow('SOCIAL_MIDDLEWARE_URL is not set')
     })
   })
 })

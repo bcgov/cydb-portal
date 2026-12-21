@@ -4,11 +4,7 @@ import { AuthProvider } from './features/auth/AuthProvider'
 import { RequireAuth } from './features/auth/RequireAuth'
 import { ExploreServicesPage } from './features/services/ServicesPage'
 import { LandingPage } from './features/landing/LandingPage'
-import {
-  AUTH_CALLBACK_PATH,
-  SERVICES_PATH,
-  LOGIN_PATH,
-} from './routePaths'
+import { AUTH_CALLBACK_PATH, SERVICES_PATH, LOGIN_PATH } from './routePaths'
 import { PageLayout } from './shared/layout/PageLayout'
 
 export function AppRoutes() {
@@ -22,16 +18,10 @@ export function AppRoutes() {
 
         {/* Authenticated pages: require a valid session */}
         <Route element={<RequireAuth />}>
-          <Route
-            path={SERVICES_PATH}
-            element={<ExploreServicesPage />}
-          />
+          <Route path={SERVICES_PATH} element={<ExploreServicesPage />} />
         </Route>
 
-        <Route
-          path="*"
-          element={<Navigate to={SERVICES_PATH} replace />}
-        />
+        <Route path="*" element={<Navigate to={SERVICES_PATH} replace />} />
       </Route>
     </Routes>
   )

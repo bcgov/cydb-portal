@@ -77,6 +77,15 @@ export function startLogin(returnTo: string): void {
   window.location.assign(buildLoginUrl(returnTo))
 }
 
+export function buildLogoutUrl(): string {
+  return `${getSocialMiddlewareUrl()}/cydb/auth/logout`
+}
+
+/** Leaves the portal and asks the Social Middleware to end the session. */
+export function startLogout(): void {
+  window.location.assign(buildLogoutUrl())
+}
+
 function toSession(body: unknown): Session | null {
   if (
     !isRecord(body) ||

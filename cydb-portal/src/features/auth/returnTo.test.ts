@@ -3,9 +3,7 @@ import { getSafeReturnTo } from './returnTo'
 
 describe('getSafeReturnTo', () => {
   it('keeps an authenticated page on this origin, including query and hash', () => {
-    expect(getSafeReturnTo('/services?tab=2#top')).toBe(
-      '/services?tab=2#top',
-    )
+    expect(getSafeReturnTo('/services?tab=2#top')).toBe('/services?tab=2#top')
   })
 
   it('accepts an absolute URL on this origin', () => {
