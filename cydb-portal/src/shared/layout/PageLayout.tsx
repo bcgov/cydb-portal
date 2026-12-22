@@ -63,6 +63,7 @@ export function PageLayout() {
             >
               <MenuItem
                 id="explore-services"
+                href={SERVICES_PATH}
                 textValue={t('userMenu.exploreServices')}
                 onAction={() => navigate(SERVICES_PATH)}
               >
