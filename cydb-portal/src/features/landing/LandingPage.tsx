@@ -21,7 +21,7 @@ export function LandingPage() {
 
   function handleLogin() {
     if (state.status === 'authenticated') {
-      navigate(SERVICES_PATH)
+      navigate(getSafeReturnTo(searchParams.get('returnTo') ?? SERVICES_PATH))
       return
     }
     startLogin(getSafeReturnTo(searchParams.get('returnTo')))
