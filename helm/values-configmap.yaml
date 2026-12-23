@@ -1,0 +1,6 @@
+configmaps:
+  - name: SOCIAL_MIDDLEWARE_URL
+    valueFrom:
+      configMapKeyRef:
+          name: cydb-portal-config
+          key: SOCIAL_MIDDLEWARE_URL
