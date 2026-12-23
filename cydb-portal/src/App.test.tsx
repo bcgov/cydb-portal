@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppRoutes } from './App'
-import { startLogout } from './features/auth/authApi'
+import { startLogin, startLogout } from './features/auth/authApi'
 import { AuthProvider } from './features/auth/AuthProvider'
 import {
   countCalls,
@@ -16,6 +16,7 @@ import {
 
 vi.mock('./features/auth/authApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./features/auth/authApi')>()),
+  startLogin: vi.fn(),
   startLogout: vi.fn(),
 }))
 
@@ -46,6 +47,7 @@ describe('App routing', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
+    vi.mocked(startLogin).mockClear()
     vi.mocked(startLogout).mockClear()
   })
 
@@ -199,15 +201,45 @@ describe('App routing', () => {
       expect(screen.getByTestId('location').textContent).toBe('/services')
     })
 
-    it('returns to the login page with an error when no session was created', async () => {
+    it('preserves the requested destination when no session was created', async () => {
       mockMiddleware({
         '/cydb/auth/status': [statusResponse(401)],
         '/cydb/auth/refresh': [statusResponse(401)],
       })
 
-      renderApp('/auth/callback?returnTo=%2Fservices')
+      const returnTo = '/services?tab=2&filter=a%20b#details'
+      renderApp(`/auth/callback?returnTo=${encodeURIComponent(returnTo)}`)
 
       expect(await screen.findByText('We couldn’t log you in')).toBeTruthy()
+      const loginUrl = new URL(
+        screen.getByTestId('location').textContent!,
+        window.location.origin,
+      )
+      expect(loginUrl.searchParams.get('error')).toBe('session_not_found')
+      expect(loginUrl.searchParams.get('returnTo')).toBe(returnTo)
+
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Log in with BC Services Card' }),
+      )
+      expect(startLogin).toHaveBeenCalledWith(returnTo)
+    })
+
+    it('returns to login without a destination when none was requested', async () => {
+      mockMiddleware({
+        '/cydb/auth/status': [statusResponse(401)],
+        '/cydb/auth/refresh': [statusResponse(401)],
+      })
+
+      renderApp('/auth/callback')
+
+      expect(await screen.findByText('We couldn’t log you in')).toBeTruthy()
+      expect(screen.getByTestId('location').textContent).toBe(
+        '/login?error=session_not_found',
+      )
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Log in with BC Services Card' }),
+      )
+      expect(startLogin).toHaveBeenCalledWith('/services')
     })
   })
 

@@ -17,7 +17,12 @@ export function AuthCallbackPage() {
   }
 
   if (state.status === 'unauthenticated') {
-    return <Navigate to={`${LOGIN_PATH}?error=session_not_found`} replace />
+    const loginSearch = new URLSearchParams({ error: 'session_not_found' })
+    const returnTo = searchParams.get('returnTo')
+    if (returnTo !== null) {
+      loginSearch.set('returnTo', returnTo)
+    }
+    return <Navigate to={`${LOGIN_PATH}?${loginSearch}`} replace />
   }
 
   return <Navigate to={getSafeReturnTo(searchParams.get('returnTo'))} replace />
