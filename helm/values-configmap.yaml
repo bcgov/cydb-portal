@@ -1,4 +1,4 @@
-configs:
+configmaps:
   - name: SOCIAL_MIDDLEWARE_URL
     valueFrom:
       configMapKeyRef:
