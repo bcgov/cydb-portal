@@ -8,8 +8,8 @@ case "${SOCIAL_MIDDLEWARE_URL:-}" in
     *'
 '*) echo >&2 "SOCIAL_MIDDLEWARE_URL must not contain newlines."; exit 1 ;;
 esac
-if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eq '^https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)(:[0-9]{1,5})?(/[A-Za-z0-9._~%/-]*)?$'; then
-    echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname, optional port and path."
+if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~%/-]*)?$'; then
+    echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname or IPv4 address, optional port and path; IPv6 literals are not supported."
     exit 1
 fi
 

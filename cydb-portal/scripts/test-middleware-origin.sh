@@ -22,7 +22,9 @@ reject_url() {
 
 check_origin 'http://localhost:3001/path/' 'http://localhost:3001'
 check_origin 'https://middleware.example' 'https://middleware.example'
-check_origin 'http://[::1]:3001' 'http://[::1]:3001'
+check_origin 'http://127.0.0.1:3001' 'http://127.0.0.1:3001'
+reject_url 'http://[::1]:3001'
+reject_url 'https://[2001:db8::1]/path'
 reject_url ''
 reject_url 'javascript:alert(1)'
 reject_url 'https://example.com;script-src *'
