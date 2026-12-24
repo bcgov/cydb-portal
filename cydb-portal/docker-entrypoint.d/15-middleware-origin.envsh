@@ -8,12 +8,31 @@ case "${SOCIAL_MIDDLEWARE_URL:-}" in
     *'
 '*) echo >&2 "SOCIAL_MIDDLEWARE_URL must not contain newlines."; exit 1 ;;
 esac
-if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~%/-]*)?$'; then
+if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eiq '^https?://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~%/-]*)?$'; then
     echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname or IPv4 address, optional port and path; IPv6 literals are not supported."
     exit 1
 fi
 
 middleware_address=${SOCIAL_MIDDLEWARE_URL#*://}
 middleware_authority=${middleware_address%%/*}
-middleware_scheme=${SOCIAL_MIDDLEWARE_URL%%://*}
+middleware_path=${middleware_address#"$middleware_authority"}
+middleware_scheme=$(printf '%s' "${SOCIAL_MIDDLEWARE_URL%%://*}" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+
+case "$middleware_authority" in
+    *:*)
+        middleware_port=${middleware_authority##*:}
+        while [ "${middleware_port#0}" != "$middleware_port" ]; do
+            middleware_port=${middleware_port#0}
+        done
+        middleware_port=${middleware_port:-0}
+        max_middleware_port=65535
+        if [ "${#middleware_port}" -gt "${#max_middleware_port}" ] || [ "$middleware_port" -gt "$max_middleware_port" ]; then
+            echo >&2 "SOCIAL_MIDDLEWARE_URL port must be between 0 and 65535."
+            exit 1
+        fi
+        middleware_authority="${middleware_authority%:*}:${middleware_port}"
+        ;;
+esac
+
+export SOCIAL_MIDDLEWARE_URL="${middleware_scheme}://${middleware_authority}${middleware_path}"
 export SOCIAL_MIDDLEWARE_ORIGIN="${middleware_scheme}://${middleware_authority}"
