@@ -12,3 +12,5 @@
 - Build UI with responsive design in mind
 - All environment variables used should be added into an .env.example file with a description of what it is and what data type and structure it expects.
 - You do not need to manually run prettier, it will automatically run when the project is built.
+- Run commands in the `cydb-portal` folder, not the repo root.
+- If you are running on Windows, expect docker CLI to be available in WSL.
