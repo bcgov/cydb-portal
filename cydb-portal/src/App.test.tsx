@@ -41,7 +41,7 @@ function renderApp(initialPath: string) {
 const loginHeading = {
   name: 'Support for children and youth with support needs',
 }
-const exploreHeading = { name: 'Explore services' }
+const exploreHeading = { name: 'Explore programs' }
 
 describe('App routing', () => {
   afterEach(() => {
