@@ -29,4 +29,13 @@ sequenceDiagram
     portal->>User: Login completed
 ```
 
+The portal's `SOCIAL_MIDDLEWARE_URL` must be reachable by the user's browser.
+When the middleware is on another origin, it must allow the portal origin and
+credentials in its CORS configuration. An HTTPS portal also requires an HTTPS
+middleware URL.
 
+Browsers can report that `SameSite=Lax` or `SameSite=Strict` cookies were omitted
+during a cross-site identity-provider redirect. That warning alone does not
+establish that login failed. If the callback cannot establish a session, inspect
+the middleware's cookie attributes and the complete redirect flow; do not disable
+SameSite protection solely to suppress the warning.

@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# The nginx image sources this script before substituting its templates.
+# Validate the middleware URL and export its origin for the CSP, allowing
+# connections to that origin without permitting arbitrary destinations or
+# inserting unvalidated input into the generated configuration.
+case "${SOCIAL_MIDDLEWARE_URL:-}" in
+    *'
+'*) echo >&2 "SOCIAL_MIDDLEWARE_URL must not contain newlines."; exit 1 ;;
+esac
+if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eq '^https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)(:[0-9]{1,5})?(/[A-Za-z0-9._~%/-]*)?$'; then
+    echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname, optional port and path."
+    exit 1
+fi
+
+middleware_address=${SOCIAL_MIDDLEWARE_URL#*://}
+middleware_authority=${middleware_address%%/*}
+middleware_scheme=${SOCIAL_MIDDLEWARE_URL%%://*}
+export SOCIAL_MIDDLEWARE_ORIGIN="${middleware_scheme}://${middleware_authority}"
