@@ -1,0 +1,21 @@
+.service-card {
+  padding: var(--layout-padding-large);
+  background-color: var(--surface-color-background-white);
+  box-shadow: var(--surface-shadow-medium);
+}
+
+.service-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--layout-margin-medium);
+}
+
+.service-card__title {
+  margin: 0;
+  font: var(--typography-bold-h4);
+}
+
+.service-card__description {
+  margin-top: var(--layout-margin-xsmall);
+}
