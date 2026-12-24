@@ -9,6 +9,7 @@
 - Add positive and negative tests for public implementations
 - You must not use nested ternary statements
 - Don't get cute, don't be a "code ninja". Write simple, easy to understand code.
+- Keep implementations DRY (don't repeat yourself)
 - Any static text written into a page must be placed via an i18n system
 - All environment variables used should be added into an .env.example file with a description of what it is and what data type and structure it expects.
 - You do not need to manually run prettier, it will automatically run when the project is built.
