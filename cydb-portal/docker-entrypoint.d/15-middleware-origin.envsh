@@ -8,8 +8,8 @@ case "${SOCIAL_MIDDLEWARE_URL:-}" in
     *'
 '*) echo >&2 "SOCIAL_MIDDLEWARE_URL must not contain newlines."; exit 1 ;;
 esac
-if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eiq '^https?://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~%/-]*)?$'; then
-    echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname or IPv4 address, optional port and path; IPv6 literals are not supported."
+if ! printf '%s\n' "${SOCIAL_MIDDLEWARE_URL:-}" | LC_ALL=C grep -Eiq '^https?://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(:[0-9]+)?(/[A-Za-z0-9._~%/-]*)?$'; then
+    echo >&2 "SOCIAL_MIDDLEWARE_URL must be an absolute http(s) URL with a hostname or IPv4 address, optional port and path; IPv6 literals and empty hostname labels are not supported."
     exit 1
 fi
 
@@ -17,6 +17,17 @@ middleware_address=${SOCIAL_MIDDLEWARE_URL#*://}
 middleware_authority=${middleware_address%%/*}
 middleware_path=${middleware_address#"$middleware_authority"}
 middleware_scheme=$(printf '%s' "${SOCIAL_MIDDLEWARE_URL%%://*}" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+middleware_host=$(printf '%s' "${middleware_authority%%:*}" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+middleware_last_label=${middleware_host##*.}
+
+# Browsers interpret a final numeric or hexadecimal label as an IPv4 address.
+if printf '%s\n' "$middleware_last_label" | LC_ALL=C grep -Eq '^([0-9]+|0x[0-9a-f]*)$'; then
+    ipv4_octet='(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])'
+    if ! printf '%s\n' "$middleware_host" | LC_ALL=C grep -Eq "^${ipv4_octet}(\\.${ipv4_octet}){3}$"; then
+        echo >&2 "SOCIAL_MIDDLEWARE_URL must use a canonical dotted-decimal IPv4 address."
+        exit 1
+    fi
+fi
 
 case "$middleware_authority" in
     *:*)
@@ -30,8 +41,9 @@ case "$middleware_authority" in
             echo >&2 "SOCIAL_MIDDLEWARE_URL port must be between 0 and 65535."
             exit 1
         fi
-        middleware_authority="${middleware_authority%:*}:${middleware_port}"
+        middleware_authority="${middleware_host}:${middleware_port}"
         ;;
+    *) middleware_authority=$middleware_host ;;
 esac
 
 export SOCIAL_MIDDLEWARE_URL="${middleware_scheme}://${middleware_authority}${middleware_path}"
