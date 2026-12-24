@@ -7,3 +7,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+interface Window {
+  __APP_CONFIG__?: {
+    SOCIAL_MIDDLEWARE_URL?: string
+  }
+}
